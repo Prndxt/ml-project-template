@@ -1,0 +1,28 @@
+# name | color | description   (applied by scripts/setup.sh)
+- name: eda
+  color: "1d76db"
+  description: "🧠 Exploratory data analysis"
+- name: modeling
+  color: "5319e7"
+  description: "⚙️ Model training and baselines"
+- name: evaluation
+  color: "0e8a16"
+  description: "📊 Metrics and error analysis"
+- name: presentation
+  color: "fbca04"
+  description: "💬 Slides, storytelling"
+- name: planning
+  color: "c5def5"
+  description: "📅 Planning and PM activities"
+- name: must-have
+  color: "b60205"
+  description: "Core task, must be done"
+- name: nice-to-have
+  color: "bfdadc"
+  description: "Advanced task, do if time allows"
+- name: blocked
+  color: "d93f0b"
+  description: "Blocked, tag a teammate"
+- name: decision
+  color: "f9d0c4"
+  description: "Key decision (see decision log)"
