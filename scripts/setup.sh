@@ -6,6 +6,8 @@ set -euo pipefail
 
 START="${1:?Usage: $0 YYYY-MM-DD (project Day 1)}"
 d() { date -u -d "$START + $1 days" +%Y-%m-%dT23:59:59Z 2>/dev/null || date -u -j -v+"$1"d -f %Y-%m-%d "$START" +%Y-%m-%dT23:59:59Z; }
+weekday() { date -u -d "$START" +%u 2>/dev/null || date -u -j -f %Y-%m-%d "$START" +%u; }
+RETRO_OFFSET=$((10 - $(weekday)))
 
 REPO="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
 echo "Setting up $REPO (Day 1 = $START)"
@@ -29,13 +31,13 @@ EOF
 while IFS='|' read -r title off desc; do
   gh api "repos/$REPO/milestones" -f title="$title" -f due_on="$(d "$off")" -f description="$desc" >/dev/null \
     || echo "  (milestone '$title' may already exist)"
-done <<'EOF'
+done <<EOF
 Day 1 - Kick-off|0|Objective & KPI, board, roles, first stand-up
 M1 - Baseline|1|Baseline model + metric (Day 2, noon)
 M2 - Draft slides|2|Draft slides + stakeholder simulation (Day 3, noon)
 M3 - Error analysis|2|Error analysis & reflection (Day 3, 16:00)
 M4 - Final presentation|4|Final slides + Reflection card (Day 4-5)
-Retrospective|9|Team retrospective, 60 min, next Wednesday afternoon
+Retrospective|$RETRO_OFFSET|Team retrospective, 60 min, next Wednesday afternoon
 EOF
 
 # --- starter issues (title|labels|milestone) ---
